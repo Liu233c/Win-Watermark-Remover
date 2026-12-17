@@ -1,4 +1,4 @@
-# WinWatermarkRemover-rs
+# Win-Watermark-Remover
 
 纯 Rust 实现的 Windows 预览版右下角水印一键去除工具，采用 Win32 + Direct2D + DirectComposition + Windows 11 Mica 原生 WinUI 3 界面，零运行库依赖（单文件约 425 KB）。
 
