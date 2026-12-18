@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="112" alt="Win-Watermark-Remover" />
+</p>
+
 <h1 align="center">Win-Watermark-Remover</h1>
 
 <p align="center">
@@ -22,11 +26,19 @@
 
 ## 简介
 
-**Win-Watermark-Remover** 是基于 Win32 + Direct2D / DirectWrite / DirectComposition + Windows 11 Mica 打造的纯 Rust 原生绿色单文件工具（约 425 KB，零运行库依赖），自动跟随系统深浅色模式：
+**Win-Watermark-Remover** 是基于 Win32 + Direct2D / DirectWrite / DirectComposition + Windows 11 Mica 打造的纯 Rust 原生绿色单文件工具（零运行库依赖），自动跟随系统深浅色模式：
 
 - **内存无损模式（推荐）**：从微软官方符号服务器解析 `shell32.dll!CDesktopWatermark::s_DesktopBuildPaint` 并缓存偏移量，在 `explorer.exe` 内存中写入 `RET` (`0xC3`) 并刷新桌面重绘，零修改系统文件，实时隐藏两行水印
 - **开机自动静默去除**：通过 Windows 计划任务在登录时静默执行（`--silent`），毫秒级完成后自动退出，不常驻后台
 - **MUI 静态文件修改**：支持原地修改系统 `.mui` 语言包并重算 PE 校验和，自动备份原始文件，可随时一键还原
+
+---
+
+## 界面预览
+
+<p align="center">
+  <img src="docs/images/screenshot.png" width="760" alt="Win-Watermark-Remover 主界面" />
+</p>
 
 ---
 

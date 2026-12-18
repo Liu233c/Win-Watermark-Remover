@@ -171,15 +171,30 @@ impl MainWindow {
     pub fn run() -> windows::core::Result<()> {
         let cls_name = HSTRING::from(WND_CLASS);
         let hinst = unsafe { GetModuleHandleW(None)? };
+        let hicon = unsafe {
+            LoadImageW(
+                Some(hinst.into()),
+                PCWSTR(1 as _),
+                IMAGE_ICON,
+                0,
+                0,
+                LR_DEFAULTSIZE | LR_SHARED,
+            )
+            .ok()
+            .map(|h| HICON(h.0))
+            .unwrap_or_default()
+        };
 
         let wc = WNDCLASSEXW {
             cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
             style: CS_HREDRAW | CS_VREDRAW,
             lpfnWndProc: Some(Self::wnd_proc),
             hInstance: hinst.into(),
+            hIcon: hicon,
             hCursor: unsafe { LoadCursorW(None, IDC_ARROW).unwrap_or_default() },
             hbrBackground: unsafe { HBRUSH(GetStockObject(BLACK_BRUSH).0) },
             lpszClassName: PCWSTR(cls_name.as_ptr()),
+            hIconSm: hicon,
             ..Default::default()
         };
         unsafe {

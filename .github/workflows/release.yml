@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "Release tag (e.g. v1.1.0)"
         required: true
         type: string
 
@@ -32,15 +32,34 @@ jobs:
       - name: Build Release
         run: cargo build --release --locked
 
-      - name: Upload Asset to Release
+      - name: Pack MSIX
+        shell: pwsh
+        run: |
+          $makeappx = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter "makeappx.exe" |
+            Where-Object { $_.FullName -match "\\x64\\" } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1 -ExpandProperty FullName
+          $stage = "msix\stage"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item "msix\AppxManifest.xml" $stage
+          Copy-Item "msix\Assets" $stage -Recurse
+          Copy-Item "target\release\win-watermark-remover.exe" $stage
+          $ver = ([xml](Get-Content "msix\AppxManifest.xml")).Package.Identity.Version
+          $outMsix = "msix\WinWatermarkRemover_${ver}_x64.msix"
+          & $makeappx pack /d $stage /p $outMsix /o
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          echo "MSIX_PATH=$outMsix" >> $env:GITHUB_ENV
+
+      - name: Upload Assets to Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = if ("${{ inputs.tag }}" -ne "") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $assets = @("target/release/win-watermark-remover.exe", "$env:MSIX_PATH")
           gh release view "$tag" *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload "$tag" target/release/win-watermark-remover.exe --clobber
+            gh release upload "$tag" @assets --clobber
           } else {
-            gh release create "$tag" target/release/win-watermark-remover.exe --title "$tag" --generate-notes
+            gh release create "$tag" @assets --title "$tag" --generate-notes
           }

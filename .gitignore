@@ -1,4 +1,6 @@
 /target
+/msix/stage
+/msix/*.msix
 **/*.rs.bk
 *.pdb
 *.log

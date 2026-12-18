@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Fluent Windows 11 App Icon Base Gradient -->
+    <linearGradient id="bgGrad" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3CCBF4" />
+      <stop offset="48%" stop-color="#0078D4" />
+      <stop offset="100%" stop-color="#004E8C" />
+    </linearGradient>
+
+    <!-- Subtle Top-Left Ambient Sheen -->
+    <radialGradient id="topSheen" cx="140" cy="110" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Inner Border Bevel -->
+    <linearGradient id="bevelGrad" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
+      <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="85%" stop-color="#002050" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#001433" stop-opacity="0.42" />
+    </linearGradient>
+
+    <!-- Monitor Glass Frame -->
+    <linearGradient id="screenFrame" x1="92" y1="112" x2="420" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#E3F2FD" stop-opacity="0.88" />
+    </linearGradient>
+
+    <!-- Monitor Stand -->
+    <linearGradient id="standGrad" x1="256" y1="352" x2="256" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CFE8FA" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+
+    <!-- Desktop Wallpaper Canvas -->
+    <linearGradient id="wallpaperGrad" x1="108" y1="128" x2="404" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2E5C" />
+      <stop offset="55%" stop-color="#0D4F9B" />
+      <stop offset="100%" stop-color="#0A66C2" />
+    </linearGradient>
+
+    <!-- Stylized Win11 Bloom -->
+    <radialGradient id="bloomA" cx="242" cy="222" r="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CE8FF" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#28A8EA" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#0078D4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bloomB" cx="278" cy="202" r="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4F4FF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#3CCBF4" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Fading Watermark Lines -->
+    <linearGradient id="wmFade1" x1="274" y1="294" x2="366" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58" />
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="wmFade2" x1="296" y1="309" x2="360" y2="309" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Clean Sweep Glow in Bottom-Right -->
+    <radialGradient id="cleanGlow" cx="378" cy="336" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9CF2FF" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#50E6FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#50E6FF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sparkle Badge Gradient -->
+    <linearGradient id="badgeGrad" x1="332" y1="288" x2="430" y2="386" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#D7F4FF" />
+    </linearGradient>
+
+    <!-- Sparkle Accent Gradient -->
+    <linearGradient id="sparkleGrad" x1="354" y1="310" x2="408" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B7C3" />
+      <stop offset="100%" stop-color="#0067C0" />
+    </linearGradient>
+
+    <!-- Soft Elevation Shadows -->
+    <filter id="cardShadow" x="56" y="88" width="400" height="356" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#001D3D" flood-opacity="0.34" />
+    </filter>
+    <filter id="badgeShadow" x="298" y="258" width="166" height="166" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#001B3A" flood-opacity="0.32" />
+    </filter>
+
+    <clipPath id="screenClip">
+      <rect x="108" y="128" width="296" height="202" rx="18" />
+    </clipPath>
+  </defs>
+
+  <!-- App Tile Squircle -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#topSheen)" />
+  <rect x="26" y="26" width="460" height="460" rx="106" stroke="url(#bevelGrad)" stroke-width="4" />
+
+  <!-- Desktop Monitor Group -->
+  <g filter="url(#cardShadow)">
+    <!-- Stand Neck & Base -->
+    <rect x="228" y="346" width="56" height="42" rx="10" fill="url(#standGrad)" opacity="0.92" />
+    <rect x="180" y="380" width="152" height="20" rx="10" fill="#FFFFFF" />
+
+    <!-- Outer Bezel -->
+    <rect x="88" y="108" width="336" height="246" rx="32" fill="url(#screenFrame)" />
+
+    <!-- Inner Wallpaper Area -->
+    <g clip-path="url(#screenClip)">
+      <rect x="108" y="128" width="296" height="202" rx="18" fill="url(#wallpaperGrad)" />
+
+      <!-- Minimal Fluent Bloom -->
+      <ellipse cx="242" cy="222" rx="96" ry="74" fill="url(#bloomA)" />
+      <path d="M188 260C188 208 228 168 278 168C294 168 308 172 320 179C298 186 280 202 272 224C264 246 244 264 218 270C207 272 196 268 188 260Z" fill="#50D8FF" fill-opacity="0.52" />
+      <path d="M214 276C230 226 270 192 318 192C330 192 340 195 348 200C328 214 316 236 312 260C308 282 288 294 260 294C242 294 226 288 214 276Z" fill="#9CEEFF" fill-opacity="0.46" />
+      <circle cx="278" cy="202" r="56" fill="url(#bloomB)" />
+
+      <!-- Bottom-Right Fading Watermark Bars -->
+      <rect x="274" y="289" width="92" height="9" rx="4.5" fill="url(#wmFade1)" />
+      <rect x="296" y="305" width="64" height="8" rx="4" fill="url(#wmFade2)" />
+
+      <!-- Soft Erasure Highlight -->
+      <circle cx="378" cy="336" r="88" fill="url(#cleanGlow)" />
+
+      <!-- Minimal Centered Win11 Taskbar -->
+      <rect x="208" y="316" width="96" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.42" />
+    </g>
+  </g>
+
+  <!-- Floating Fluent Clean/Sparkle Badge over Bottom-Right Corner -->
+  <g filter="url(#badgeShadow)">
+    <circle cx="381" cy="337" r="56" fill="url(#badgeGrad)" />
+    <circle cx="381" cy="337" r="54" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.9" />
+
+    <!-- Primary 4-Point Fluent Sparkle -->
+    <path d="M381 301C383.8 318.8 394.2 329.2 412 332C394.2 334.8 383.8 345.2 381 363C378.2 345.2 367.8 334.8 350 332C367.8 329.2 378.2 318.8 381 301Z" fill="url(#sparkleGrad)" />
+
+    <!-- Secondary Accent Sparkle -->
+    <path d="M357 347C358.2 353.8 362.2 357.8 369 359C362.2 360.2 358.2 364.2 357 371C355.8 364.2 351.8 360.2 345 359C351.8 357.8 355.8 353.8 357 347Z" fill="#00B7C3" />
+
+    <!-- Tiny Twinkle Dot -->
+    <circle cx="404" cy="356" r="4.5" fill="#0078D4" fill-opacity="0.85" />
+  </g>
+</svg>
